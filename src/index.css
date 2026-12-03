@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream-50 text-leaf-950 font-sans antialiased;
+    line-height: 1.5;
+  }
+  h1, h2, h3, h4 {
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-leaf-800 text-cream-50 hover:bg-leaf-900 hover:shadow-lg hover:shadow-leaf-900/20 active:scale-[.98];
+  }
+  .btn-honey {
+    @apply btn bg-honey-400 text-leaf-950 hover:bg-honey-300 active:scale-[.98];
+  }
+  .btn-ghost {
+    @apply btn border border-leaf-900/15 text-leaf-900 hover:bg-leaf-900/5;
+  }
+  .input {
+    @apply w-full rounded-xl border border-leaf-900/15 bg-white px-4 py-3 text-sm text-leaf-950 placeholder:text-leaf-900/40 outline-none transition focus:border-leaf-600 focus:ring-4 focus:ring-leaf-600/10;
+  }
+  .label {
+    @apply mb-2 block text-xs font-semibold uppercase tracking-wider text-leaf-900/60;
+  }
+  .reveal {
+    @apply opacity-0 translate-y-6 transition-all duration-700 ease-out;
+  }
+  .reveal.is-visible {
+    @apply opacity-100 translate-y-0;
+  }
+}
